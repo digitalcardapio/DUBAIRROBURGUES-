@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUBAIRROBURGUES</title>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f8fc00;
+    color:#fff;
+    margin:0;
+    padding-bottom:220px;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#c10000,#ff2b2b);
+    padding:30px 15px;
+    text-align:center;
+}
+
+.logo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:3px solid #fff;
+    object-fit:cover;
+}
+
+/* CONTAINER */
+.container{padding:15px}
+.section-title{color:#ff4d4d;margin:25px 0 15px}
+
+/* CARD */
+.card{
+    background:#9b0c0c;
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:20px;
+}
+
+.card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.price{
+    color:#ff4d4d;
+    font-size:18px;
+    font-weight:bold;
+}
+
+button{
+    background:linear-gradient(135deg,#c10000,#ff2b2b);
+    border:none;
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.btn-voltar{
+    display: inline-block;
+    background: linear-gradient(135deg, #ff0303, #ff1313b2);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,.25);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-voltar:active{
+    transform: scale(0.95);
+    box-shadow: 0 3px 8px rgba(0,0,0,.3);
+}
+
+#cart {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    width: 260px;
+    background: #000000;
+    color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    font-family: Arial, sans-serif;
+    z-index: 9999;
+}
+
+#cart header {
+    padding: 10px;
+    background: #ff0000;
+    border-radius: 12px 12px 0 0;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+#cartContent {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.cart-controls button {
+    background: #c10000;
+    color: #fff;
+    border: none;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-footer {
+    padding: 10px;
+    border-top: 1px solid #333;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+<style>
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:6px 0;
+    font-size:14px;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.qty button{
+    width:30px;
+    height:30px;
+    padding:0;
+    border-radius:6px;
+    font-size:18px;
+}
+
+.total{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.whatsapp{
+    background:#ff0606;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg" class="logo">
+    <h1>ᗞᑌᗷᗩIᖇᖇOᗷᑌᖇＧᑌᕮS</h1>
+    <p>Cardápio Digital</p>
+</header>
+<a href="bebidas.html" class="btn-voltar">
+  　　ＢＥＢＩＤＡＳ　ÁＬＣＯＯＬＩＣＡＳ　　
+</a>
+<div class="container">
+
+<h2 class="section-title">ℍ𝕒𝕞𝕓𝕦𝕣𝕘𝕦𝕖𝕣𝕖𝕤</h2>
+
+<div class="card">
+    <img src="image-1.jpg">
+    <h2>X-Burger</h2>
+    <p class="price">R$ 15,00</p>
+    <button onclick="addToCart('X-Burguer', 15,00)">
+Adicionar X-Burguer - R$15,00
+</button>
+</div>
+
+<div class="card">
+    <img src="image1.jpg">
+    <h2>X-salada</h2>
+    <p>pão hamburgue queijo milho ovo maionese</p>
+    <p class="price">R$ 14,00</p>
+    <button onclick="addToCart('X-salada', 14,00)">
+Adicionar X-salada - R$18
+</button>
+</div>
+
+<div class="card">
+  <img src="burgue.jpg">
+  <h2>X-tudo</h2>
+  <p>pão hamburguer milho queijo salsicha ovo e salada</p>
+  <p class="price">R$16,00</p>
+  <button onclick="addToCart('X-tudo',16,00)">adicionar X-tudo
+  </button>
+</div>
+
+<div class="card">
+  <img src="frango.png">
+  <h2>X-FRANGO</h2>
+  <p>pão peito de frango ovo milho queijo batata palha e salada</p>
+  <p class="price">R$15,50</p>
+  <button onclick="addToCart('X-FRANGO', 15,50)">Adicionar X-FRANGO
+  </button>
+</div>
+
+<h2 class="section-title">𝔸𝕣𝕥𝕖𝕤𝕒𝕟𝕒𝕝</h2>
+
+<div class="card">
+    <img src="artesanal.png">
+    <h2>Ａｒｔｅｓａｎａｌ 01</h2>
+    <p>Pᴀ̃ᴏ ʙʀɪᴏᴄʜᴇ 100ɢ ᴅᴇ ᴄᴀʀɴᴇ ǫᴜᴇɪᴊᴏ ᴄᴀʟᴀʙʀᴇsᴀ ᴇ sᴀʟᴀᴅᴀ</p>
+    <p class="price">R$ 16,90</p>
+    <button onclick="addToCart('Ａｒｔｅｓａｎａｌ 01', 16,90)">
+      Adicionar 𝘈𝘳𝘵𝘦𝘴𝘢𝘯𝘢𝘭
+</button>
+</div>
+
+<div class="card">
+  <img src="artesanal1.png">
+  <h2>Ａｒｔｅｓａｎａｌ 02</h2>
+  <p>Pᴀ̃ᴏ 100ɢ ᴅᴇ ᴄᴀʀɴᴇ ǫᴜᴇɪᴊᴏ ᴏᴠᴏ ᴄᴀʟᴀʙʀᴇsᴀ</p>
+  <p class="price">R$18,00</p>
+  <button onclick="addToCart('Ａｒｔｅｓａｎａｌ 02',18,00)">adicionar Ａｒｔｅｓａｎａｌ 02</button>
+</div>
+
+<div class="card">
+  <img src="calabresa.png">
+  <h2>Ａｒｔｅｓａｎａｌ 03</h2>
+  <p>Pᴀ̃ᴏ 100ɢ ᴅᴇ ᴄᴀʀɴᴇ ǫᴜᴇɪᴊᴏ ᴍᴜɪᴛᴏ Bᴀᴄᴏɴ</p>
+  <p class="price">R$18,00</p>
+  <button onclick="addToCart('Ａｒｔｅｓａｎａｌ 03',18,00)">Adicionar Ａｒｔｅｓａｎａｌ 03</button>
+</div>
+
+<div class="card">
+  <img src="sukita.jpg">
+  <h2>Ｒｅｆｒｉｇｅｒａｎｔｅ　</h2>
+  <p>𝘚𝘶𝘬𝘪𝘵𝘢</p>
+  <p class="price">R$8,00</p>
+  <button onclick="addToCart('SUKITA',8,00
+  )">Adicionar</button>
+  </div>
+  
+  <div class="card">
+    <img src="coca.jpg">
+    <h2>Ｒｅｆｒｉｇｅｒａｎｔｅ　</h2>
+    <p>Ｃｏｃａ－ｃｏｌａ　</p>
+    <p class="price">R$11,00</p>
+    <button onclick="addToCart('Ｃｏｃａ－ｃｏｌａ',11
+    )">Adicionar</button>
+  </div>
+  
+  <div class="card">
+    <img src="kuat.jpg"
+    <h2>Ｒｅｆｒｉｇｅｒａｎｔｅ</h2>
+    <p>Kᴜᴀᴛ 2L</p>
+    <p class="price">R$7,00</p>
+    <button onclick="addToCart('Kᴜᴀᴛ', 7,00)">Adicionar</button>
+  </div>
+  
+  <div class="card">
+    <img src="mini.jpg"
+    <h2>Ｒｅｆｒｉｇｅｒａｎｔｅ</h2>
+   <p>Gᴜᴀʀᴀɴᴀ́ 250ML</p>
+   <p class="price">R$2,50</p>
+   <button onclick="addToCart('Ｇｕａｒａｎá　２５０ＭＬ', 2,50)">Adicionar</button>
+  </div>
+  
+  <div class="card">
+    <img src="mini1.jpg"
+    <h2>Ｒｅｆｒｉｇｅｒａｎｔｅ　</h2>
+    <p>C᥆ᥴᥲ-ᥴ᥆ᥣᥲ 250ML</p>
+    <p class="price">R$2,50</p>
+    <button onclick="addToCart('C᥆ᥴᥲ-ᥴ᥆ᥣᥲ 250ML', 2,50)">Adicionar</button>
+  </div>
+  
+</div>
+
+</div>
+
+<div id="cart">
+    <header onclick="toggleCart()">
+        🛒 Carrinho
+        <span id="cartTotal">R$ 0,00</span>
+    </header>
+
+    <div id="cartContent">
+        <div id="cartItems"></div>
+    </div>
+
+    <div class="cart-footer">
+        Total: <span id="cartTotalFooter">R$ 0,00</span>
+        <button onclick="sendWhatsApp()" style="
+    width:100%;
+    padding:10px;
+    background:#ff0606;
+    color:#ffffff;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:8px;
+">
+Finalizar no WhatsApp
+</button>
+    </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+function addToCart(name, price) {
+    if (!cart[name]) {
+        cart[name] = { price, qty: 1 };
+    } else {
+        cart[name].qty++;
+    }
+    saveCart();
+}
+
+function changeQty(name, delta) {
+    cart[name].qty += delta;
+    if (cart[name].qty <= 0) delete cart[name];
+    saveCart();
+}
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function renderCart() {
+    const items = document.getElementById("cartItems");
+    const totalSpan = document.getElementById("cartTotal");
+    const totalFooter = document.getElementById("cartTotalFooter");
+
+    if (!items) return;
+
+    items.innerHTML = "";
+    let total = 0;
+
+    for (let name in cart) {
+        let item = cart[name];
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+
+        items.innerHTML += `
+            <div class="cart-item">
+                <span>${item.qty}x ${name}</span>
+                <div class="cart-controls">
+                    <button onclick="changeQty('${name}', -1)">-</button>
+                    <button onclick="changeQty('${name}', 1)">+</button>
+                </div>
+            </div>
+        `;
+    }
+
+    totalSpan.innerText = `R$ ${total.toFixed(2)}`;
+    totalFooter.innerText = `R$ ${total.toFixed(2)}`;
+}
+
+function toggleCart() {
+    document.getElementById("cartContent").classList.toggle("hidden");
+}
+
+/* ============================= */
+/* 🔥 FUNÇÃO WHATSAPP (AQUI) 🔥 */
+/* ============================= */
+function sendWhatsApp() {
+    let phone = "+556191785733"; // <-- TROQUE PELO SEU NÚMERO
+    let message = "🛒 *Pedido*\n\n";
+    let total = 0;
+
+    for (let name in cart) {
+        let item = cart[name];
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+
+        message += `• ${item.qty}x ${name} - R$ ${subtotal.toFixed(2)}\n`;
+    }
+
+    message += `\n💰 *Total:* R$ ${total.toFixed(2)}`;
+
+    let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
+}
+
+/* NÃO APAGUE ISSO */
+renderCart();
+</script>
+
+</body>
+</html>
